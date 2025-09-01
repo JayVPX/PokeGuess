@@ -1,0 +1,61 @@
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  background-color: #1e1e1e;
+  color: #f5f0f0;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  box-sizing: border-box;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #e0dede;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: #646cff;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+.guessHeader {
+  display: grid;
+  grid-template-columns: 80px repeat(7, 100px);
+  gap: 5px;
+  margin: 20px auto 10px auto;
+  justify-content: center;
+}
+
+.headerBox {
+  display: flex;
+  background-color: #1e1e1e;
+  font-weight: bold;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8px;
+  /* border-radius: 10px; */
+  border-bottom: 2px solid #eaeaea;
+  font-size: 16px;
+  line-height: 2;
+  color: #eaeaea;
+}
