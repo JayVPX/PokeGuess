@@ -1,6 +1,6 @@
 import { Route, Routes } from "react-router-dom";
-import { GamingScreenView } from "../components/gamingScreen/gamingScreenView";
-import { GenerationSelector } from "../components/home/generationSelector";
+import { GamingScreenView } from "../features/gamingScreen/gamingScreenView";
+import { GenerationSelector } from "../features/home/generationSelector";
 
 const AppRoutes = () => {
   return (

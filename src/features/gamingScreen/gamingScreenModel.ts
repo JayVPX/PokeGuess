@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useLocation } from "react-router";
 import axios from "axios";
 
-interface PkmData {
+export interface PkmData {
   id?: number;
   imagem?: string;
   geracao?: string;
@@ -26,6 +26,7 @@ export function GamingModel() {
   const [randomPokemonData, setRandomPokemonData] = useState<PkmData>();
   const [isCorrect, setIsCorrect] = useState<boolean>(false);
   const [openVictory, setOpenVictory] = useState<boolean>(false);
+  const [trys, setTrys] = useState<number>(0);
   const [guesses, setGuesses] = useState<GuessRender[]>([]);
   const location = useLocation();
   const { limit } = location.state as { limit: number };
@@ -60,12 +61,15 @@ export function GamingModel() {
         //Montagem do object
         const sendData: PkmData = {
           id: pokemon.id,
+          imagem:
+            pokemon?.sprites?.versions?.["generation-v"]?.["black-white"]
+              ?.animated?.front_default || pokemon?.sprites?.front_default,
           geracao: species.generation.name,
           nome: pokemon.name,
           tipo1: pokemon.types[0].type.name,
-          tipo2: pokemon.types[1]?.type.name || "não tem", // cuidado: pode ser undefined
+          tipo2: pokemon.types[1]?.type.name || "não tem",
           cor: species.color.name,
-          habitat: species.habitat?.name, // cuidado: pode ser null
+          habitat: species.habitat?.name,
           peso: `${pokemon.weight / 10} kg`,
           altura: `${pokemon.height * 10} cm`,
         };
@@ -79,6 +83,7 @@ export function GamingModel() {
     getRandomPkm();
   }, [limit]);
 
+  //Calculo para abrir o modal de vitória após acerto
   useEffect(() => {
     if (isCorrect && guesses.length > 0) {
       const duration = 0.4;
@@ -145,11 +150,13 @@ export function GamingModel() {
       }
 
       setGuessPkm("");
+      setTrys(trys + 1);
     } catch (Error: any) {
       console.log("Ocorreu um erro: ", Error);
     }
   }
 
+  console.log("Tentativas: ", trys);
   console.log(randomPokemonData);
 
   return {
@@ -162,5 +169,6 @@ export function GamingModel() {
     isCorrect,
     openVictory,
     setOpenVictory,
+    trys,
   };
 }

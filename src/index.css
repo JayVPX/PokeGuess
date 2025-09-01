@@ -36,26 +36,3 @@ button:focus,
 button:focus-visible {
   outline: 4px auto -webkit-focus-ring-color;
 }
-
-.guessHeader {
-  display: grid;
-  grid-template-columns: 80px repeat(7, 100px);
-  gap: 5px;
-  margin: 20px auto 10px auto;
-  justify-content: center;
-}
-
-.headerBox {
-  display: flex;
-  background-color: #1e1e1e;
-  font-weight: bold;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 8px;
-  /* border-radius: 10px; */
-  border-bottom: 2px solid #eaeaea;
-  font-size: 16px;
-  line-height: 2;
-  color: #eaeaea;
-}

@@ -1,5 +1,5 @@
 import { GamingModel } from "./gamingScreenModel";
-import { Button, TextField } from "@mui/material";
+import { TextField } from "@mui/material";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   GuessesContainer,
@@ -8,6 +8,8 @@ import {
   GuessBox,
   GuessHeader,
   HeaderBox,
+  InputLine,
+  Button,
 } from "./styled";
 import { VictoryModal } from "../modal/victory/victoryModal";
 
@@ -21,25 +23,29 @@ export function GamingScreenView() {
     columns,
     openVictory,
     setOpenVictory,
+    trys,
   } = GamingModel();
 
   return (
     <>
-      <TextField
-        placeholder="Escreva o nome do pokémon"
-        value={guessPkm ?? ""}
-        onChange={(e) => setGuessPkm(e.target.value)}
-        onKeyDown={(e) =>
-          e.key === "Enter" && getGuessAndRenderPkm(randomPokemonData)
-        }
-      />
-      <Button
-        sx={{ background: "#a35bc6" }}
-        variant="contained"
-        onClick={() => getGuessAndRenderPkm(randomPokemonData)}
-      >
-        Enviar
-      </Button>
+      <InputLine>
+        <TextField
+          placeholder="Escreva o nome do pokémon"
+          value={guessPkm ?? ""}
+          onChange={(e) => setGuessPkm(e.target.value)}
+          onKeyDown={(e) =>
+            e.key === "Enter" && getGuessAndRenderPkm(randomPokemonData)
+          }
+          sx={{
+            backgroundColor: "#ffff",
+            width: "50%",
+            borderRadius: "8px",
+          }}
+        />
+        <Button onClick={() => getGuessAndRenderPkm(randomPokemonData)}>
+          Enviar
+        </Button>
+      </InputLine>
 
       <GuessHeader>
         {columns.map((col) => (
@@ -140,6 +146,8 @@ export function GamingScreenView() {
         <VictoryModal
           open={openVictory}
           onClose={() => setOpenVictory(false)}
+          PokemonData={randomPokemonData}
+          trys={trys}
         />
       </GuessesContainer>
     </>

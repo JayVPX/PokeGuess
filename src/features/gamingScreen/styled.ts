@@ -1,6 +1,32 @@
 import { div } from "framer-motion/client";
 import styled from "styled-components";
 
+export const InputLine = styled.div`
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+`;
+
+export const Button = styled.button`
+  padding: 10px 20px;
+  font-size: 16px;
+  background-color: #a35bc6;
+  color: #fff;
+  text-align: center;
+  transition: all 0.3s ease;
+  border: none;
+  border-radius: 6px;
+
+  cursor: pointer;
+
+  &:hover {
+    background-color: #590781ff;
+    transform: scale(1.05);
+  }
+`;
+
 export const GuessesContainer = styled.div`
   display: flex;
   flex-direction: column;
